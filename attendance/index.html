@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <div class="header-content">
+                <p class="eyebrow">STUDENT MANAGEMENT SYSTEM</p>
+                <h1>📚 Attendance Tracker</h1>
+                <p class="subtitle">
+                    Manage and monitor student attendance easily.
+                </p>
+            </div>
+
+            <a class="documentation-btn"
+               href="./documentation.pdf"
+               target="_blank"
+               rel="noopener">
+                📄 My Documentation
+            </a>
+        </header>
+
+        <!-- Date Selection -->
+        <section class="date-card">
+            <label for="attendanceDate">Select Attendance Date</label>
+            <input type="date" id="attendanceDate">
+        </section>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <div class="stat-card">
+                <div class="stat-icon">👩‍🎓</div>
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <p>Present</p>
+                <h2 id="presentCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">❌</div>
+                <p>Absent</p>
+                <h2 id="absentCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <p>Attendance Percentage</p>
+                <h2 id="attendancePercentage">0%</h2>
+            </div>
+
+        </section>
+
+        <!-- Add Student -->
+        <section class="content-card">
+            <h2>Add New Student</h2>
+
+            <div class="add-student-row">
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter student name"
+                    maxlength="80"
+                >
+
+                <button type="button" id="addStudentBtn">
+                    + Add Student
+                </button>
+            </div>
+        </section>
+
+        <!-- Student Attendance Table -->
+        <section class="content-card">
+
+            <div class="list-heading">
+                <h2>Student Attendance</h2>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search student..."
+                >
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Student Name</th>
+                            <th>Attendance Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                No students found. Add a student to get started.
+            </p>
+
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-buttons">
+
+            <button type="button" id="saveAttendanceBtn">
+                💾 Save Attendance
+            </button>
+
+            <button type="button" id="downloadReportBtn"
+                    class="download-btn">
+                ⬇ Download Report
+            </button>
+
+        </section>
+
+        <p id="message" class="message"
+           role="status" aria-live="polite"></p>
+
+        <footer>
+            <p>Attendance Tracker | Student Attendance Management System</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
